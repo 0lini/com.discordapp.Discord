@@ -53,7 +53,20 @@ do
     fi
 done
 
-env TMPDIR="${XDG_CACHE_HOME}" zypak-wrapper /app/discord/Discord "${FLAGS[@]}" "$@"
+WAYLAND_FLAGS=()
+if [ -n "${WAYLAND_DISPLAY}" ]
+then
+    export ELECTRON_OZONE_PLATFORM_HINT="${ELECTRON_OZONE_PLATFORM_HINT:-wayland}"
+    WAYLAND_FLAGS+=(--ozone-platform=wayland)
+    display_num="${DISPLAY#*:}"
+    display_num="${display_num%%.*}"
+    if [ ! -S "/tmp/.X11-unix/X${display_num}" ]
+    then
+        unset DISPLAY XAUTHORITY
+    fi
+fi
+
+env TMPDIR="${XDG_CACHE_HOME}" zypak-wrapper /app/discord/Discord "${FLAGS[@]}" "${WAYLAND_FLAGS[@]}" "$@"
 
 if [ "${invoke_socat}" = true ]
 then
