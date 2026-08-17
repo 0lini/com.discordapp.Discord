@@ -53,10 +53,6 @@ do
     fi
 done
 
-# Prefer native Wayland when a compositor is available. Unconditional
-# --socket=x11 is flagged by Flathub as a legacy windowing system; with
-# fallback-x11 the X11 socket is absent on Wayland, so Electron must not
-# default to X11/XWayland or Discord fails to start (missing $DISPLAY).
 export ELECTRON_OZONE_PLATFORM_HINT="${ELECTRON_OZONE_PLATFORM_HINT:-auto}"
 
 env TMPDIR="${XDG_CACHE_HOME}" zypak-wrapper /app/discord/Discord "${FLAGS[@]}" "$@"
