@@ -33,12 +33,6 @@ However, this sandboxing prevents the following features from working:
 
 Wayland is used by default when a compositor is available. X11 is only granted as a fallback for sessions that do not provide Wayland.
 
-Please note that native window decorations are not enabled by default. To do so, add the following line to your [persistent launch options](#persistent-launch-options):
-
-```
---enable-features=WaylandWindowDecorations
-```
-
 To force X11 instead of native Wayland, run:
 
 ```
