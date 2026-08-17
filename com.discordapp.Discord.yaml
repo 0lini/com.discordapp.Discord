@@ -84,6 +84,54 @@ modules:
       - /bin/procan
       - /share/man
 
+  - name: xkbcomp
+    buildsystem: meson
+    cleanup:
+      - /share
+    sources:
+      - type: archive
+        url: https://www.x.org/releases/individual/app/xkbcomp-1.5.0.tar.xz
+        sha256: 2ac31f26600776db6d9cd79b3fcd272263faebac7eb85fb2f33c7141b8486060
+
+  - name: xvfb
+    buildsystem: meson
+    config-opts:
+      - -Dxorg=false
+      - -Dxvfb=true
+      - -Dxephyr=false
+      - -Dxnest=false
+      - -Dxwin=false
+      - -Dxquartz=false
+      - -Dudev=false
+      - -Dhal=false
+      - -Dsystemd_logind=false
+      - -Dglamor=false
+      - -Ddri1=false
+      - -Ddri2=false
+      - -Ddri3=false
+      - -Dglx=false
+      - -Ddrm=false
+      - -Dpciaccess=false
+      - -Dlinux_acpi=false
+      - -Dlinux_apm=false
+      - -Dint10=false
+      - -Ddocs=false
+      - -Ddevel-docs=false
+      - -Dsecure-rpc=false
+      - -Dxdmcp=false
+      - -Dxdm-auth-1=false
+      - -Dipv6=false
+      - -Dxf86-input-inputtest=false
+      - -Dxkb_bin_dir=/app/bin
+    cleanup:
+      - /include
+      - /lib
+      - /share
+    sources:
+      - type: archive
+        url: https://www.x.org/releases/individual/xserver/xorg-server-21.1.24.tar.xz
+        sha256: 1a4eb36ca65cc3b1b936566d677a9786e13c11cd5806e951ac55f3f5ce3984af
+
   - name: discord
     buildsystem: simple
     build-options:
