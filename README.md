@@ -31,12 +31,19 @@ However, this sandboxing prevents the following features from working:
 
 ### Wayland
 
-Wayland is used when a compositor is available. The host X11 socket is only granted on X11 sessions (`fallback-x11`).
+Wayland support is enabled by default since Discord 0.0.94 (released in 2025-05-05).
 
-To force X11 instead of native Wayland, run:
+Please note that native window decorations are not enabled by default. To do so, add the following lines to your [persistent launch options](#persistent-launch-options):
 
 ```
-flatpak override --user --nosocket=wayland --socket=x11 com.discordapp.Discord
+--enable-features=WaylandWindowDecorations
+--ozone-platform-hint=auto
+```
+
+To disable Wayland support permanently, run:
+
+```
+flatpak override --user --nosocket=wayland com.discordapp.Discord
 ```
 
 ### Persistent launch options

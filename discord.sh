@@ -53,42 +53,7 @@ do
     fi
 done
 
-WAYLAND_FLAGS=()
-xvfb_pid=""
-if [ -n "${WAYLAND_DISPLAY}" ]
-then
-    export ELECTRON_OZONE_PLATFORM_HINT="${ELECTRON_OZONE_PLATFORM_HINT:-wayland}"
-    WAYLAND_FLAGS+=(--ozone-platform=wayland)
-    display_num="${DISPLAY#*:}"
-    display_num="${display_num%%.*}"
-    if [ ! -S "/tmp/.X11-unix/X${display_num}" ]
-    then
-        unset DISPLAY XAUTHORITY
-        if [ -x /app/bin/Xvfb ]
-        then
-            mkdir -p "${XDG_CACHE_HOME}" /tmp/.X11-unix
-            Xvfb :99 -screen 0 1024x768x24 -nolisten tcp -ac -noreset \
-                >"${XDG_CACHE_HOME}/xvfb.log" 2>&1 &
-            xvfb_pid=$!
-            for _ in {1..50}
-            do
-                if [ -S /tmp/.X11-unix/X99 ]
-                then
-                    export DISPLAY=:99
-                    break
-                fi
-                sleep 0.1
-            done
-        fi
-    fi
-fi
-
-env TMPDIR="${XDG_CACHE_HOME}" zypak-wrapper /app/discord/Discord "${FLAGS[@]}" "${WAYLAND_FLAGS[@]}" "$@"
-
-if [ -n "${xvfb_pid}" ]
-then
-    kill -SIGTERM "${xvfb_pid}"
-fi
+env TMPDIR="${XDG_CACHE_HOME}" zypak-wrapper /app/discord/Discord "${FLAGS[@]}" "$@"
 
 if [ "${invoke_socat}" = true ]
 then
